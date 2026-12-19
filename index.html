@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="prestige">
+<head><link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>نظام المِسْبار للمحاماة</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}body:not(.ready) #app{visibility:hidden!important;pointer-events:none!important}#mq-startup{position:fixed;inset:0;z-index:2147483646;display:grid;place-content:center;text-align:center;padding:24px;background:#f5efe2;color:#173047;font:600 16px Cairo,Arial,sans-serif}#mq-startup button{margin:12px auto;padding:8px 20px;background:#173047;color:#fff;border:0;border-radius:8px;font:inherit;cursor:pointer}body.ready #mq-startup{display:none!important}</style>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dash.css">
+<link rel="stylesheet" href="briefcase.css">
+<link rel="stylesheet" href="mizan.css">
+<link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="phase2.css">
+<link rel="stylesheet" href="bar.css">
+<link rel="stylesheet" href="prestige.css">
+<link rel="stylesheet" href="responsive.css">
+<link rel="stylesheet" href="night.css">
+<style id="hujja-compact-layout">
+#hjCaseTemplates{padding:8px 12px!important;margin:6px 0!important;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;row-gap:4px}
+#hjCaseTemplates>h3{grid-column:1/-1;grid-row:1;margin:0!important;font-size:14px;line-height:1.5}
+#hjCaseTemplates>p.m{grid-column:1/-1;grid-row:1;justify-self:start;margin:0!important;max-width:22px;height:22px;overflow:hidden;font-size:0;cursor:help}
+#hjCaseTemplates>p.m:before{content:"i";font-size:14px;font-weight:bold;color:#98732b;border:1px solid #b49b64;border-radius:50%;padding:1px 6px}
+#hjCaseTemplates>.hj-lab-tabs{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;gap:5px;margin:2px 0 3px;padding:3px 1px 7px;min-width:0}
+#hjCaseTemplates .hj-lab-tabs>button{flex:0 0 auto;padding:6px 11px;min-height:32px;font-size:12px;line-height:1.25}
+#hjCaseTemplates>[data-act="hjLabLinked"]{grid-column:1/-1;justify-self:start;padding:4px 10px}
+#hjCaseTemplates>#hjCaseTemplateBody{grid-column:1/-1;min-width:0}
+#hjCaseTemplates .hj-lab-result{display:grid;grid-template-columns:minmax(175px,1fr) minmax(220px,1.6fr) auto;gap:6px 10px;align-items:end;padding:5px 0!important;margin:0!important}
+#hjCaseTemplates .hj-lab-result>h4{grid-column:1/-1;margin:0 0 2px!important;font-size:13px}
+#hjCaseTemplates .hj-lab-result>label{margin:0!important;min-width:0;font-size:12px;line-height:1.35}
+#hjCaseTemplates .hj-lab-result>label:has(#hjLabDraft){grid-column:1}
+#hjCaseTemplates .hj-lab-result>label:has(#hjLabNote){grid-column:2}
+#hjCaseTemplates .hj-lab-result>label:has(#hjLabOpponent),#hjCaseTemplates .hj-lab-result>label:has(#hjLabJudgment){grid-column:1/-1}
+#hjCaseTemplates .hj-lab-result .hj-lab-field{margin:3px 0 0!important;min-height:34px;padding:6px 9px!important;line-height:1.35}
+#hjCaseTemplates #hjLabNote{height:34px;min-height:34px;resize:vertical;transition:height .15s}
+#hjCaseTemplates #hjLabNote:focus{height:88px}
+#hjCaseTemplates .hj-lab-result>button[data-act="hjLabRun"],#hjCaseTemplates .hj-lab-result>button[data-act="hjLabRefresh"]{grid-column:3;min-width:145px;min-height:34px;margin:0!important;padding:6px 12px!important;align-self:end}
+#hjCaseTemplates .hj-lab-result>p[role="status"],#hjCaseTemplates .hj-lab-result>.mk-warn,#hjCaseTemplates .hj-lab-result>.mbc-card,#hjCaseTemplates .hj-lab-result>article,#hjCaseTemplates .hj-lab-result>.mbc-section,#hjCaseTemplates .hj-lab-result>.mbc-tbl,#hjCaseTemplates .hj-lab-result>div:not(.hj-lab-field),#hjCaseTemplates .hj-lab-result>p.m{grid-column:1/-1;margin:4px 0!important}
+#hjCaseTemplates .hj-lab-result>button[data-act="hjLabCopy"]{grid-column:1/-1;justify-self:start}
+@media(max-width:850px){#hjCaseTemplates .hj-lab-result{grid-template-columns:minmax(0,1fr) auto}#hjCaseTemplates .hj-lab-result>label:has(#hjLabDraft),#hjCaseTemplates .hj-lab-result>label:has(#hjLabNote){grid-column:1}#hjCaseTemplates .hj-lab-result>button[data-act="hjLabRun"]{grid-column:2}}
+@media(max-width:520px){#hjCaseTemplates .hj-lab-result{grid-template-columns:minmax(0,1fr)}#hjCaseTemplates .hj-lab-result>label:has(#hjLabDraft),#hjCaseTemplates .hj-lab-result>label:has(#hjLabNote),#hjCaseTemplates .hj-lab-result>button[data-act="hjLabRun"],#hjCaseTemplates .hj-lab-result>button[data-act="hjLabRefresh"]{grid-column:1}}
+/* lab-tabs-single-row-20261218185428 */
+#hjCaseTemplates>.hj-lab-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:3px!important;padding:2px 0 4px!important;scrollbar-width:thin!important}
+#hjCaseTemplates .hj-lab-tabs>button{flex:0 0 auto!important;white-space:nowrap!important;font-size:clamp(9px,.72vw,11px)!important;font-weight:700!important;min-height:27px!important;padding:4px 7px!important;line-height:1.1!important;letter-spacing:0!important}
+@media(min-width:1250px){#hjCaseTemplates>.hj-lab-tabs{justify-content:space-between!important}#hjCaseTemplates .hj-lab-tabs>button{flex:0 1 auto!important;padding:4px 5px!important}}
+</style>
+<style id="hujja-all-tools-modal">
+.hj-tools-launch{align-self:stretch;margin:4px 0 8px!important;padding:10px 15px!important;background:linear-gradient(135deg,#fff6df,#d7b66a)!important;color:#172d4b!important;border:1px solid #c9a55b!important;border-radius:12px!important;font-weight:800!important}
+.hj-all-tools-dialog{position:fixed!important;inset:0!important;margin:auto!important;width:min(1280px,94vw)!important;max-width:94vw!important;height:min(88vh,900px)!important;max-height:88vh!important;box-sizing:border-box!important;overflow:auto!important;padding:12px 16px!important;border:1px solid #cba758!important;border-radius:16px!important;background:#fcf8ef!important;color:#1b2b42!important;box-shadow:0 18px 55px #1118!important;z-index:2147483000!important;direction:rtl!important}
+.hj-all-tools-dialog::backdrop{background:rgba(10,19,35,.58);backdrop-filter:blur(3px)}
+.hj-all-tools-dialog .hj-all-tools-head{position:sticky;top:-12px;z-index:8;background:#fcf8ef;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 4px 12px;border-bottom:1px solid #dfc58b}
+.hj-all-tools-dialog .hj-all-tools-head strong{font-size:18px}
+.hj-all-tools-dialog .hj-strategic{display:block!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.hj-all-tools-dialog .hj-strategic>summary{display:none!important}
+.hj-all-tools-dialog #hjCaseTemplates{margin:6px 0 12px!important}
+.hj-all-tools-dialog .mk-st{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+.hj-all-tools-dialog .mk-stg{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))!important;gap:10px!important}
+@media(max-width:620px){.hj-all-tools-dialog{width:98vw!important;max-width:98vw!important;padding:8px!important}.hj-all-tools-dialog .mk-stg{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))!important}}
+</style>
+</head>
+<body>
+<div id="mq-startup" role="status" aria-live="polite"><p id="mq-startup-message">جارٍ تحميل بيانات المكتب…</p><button id="mq-startup-retry" type="button" hidden>إعادة المحاولة</button></div>
+<div class="app" id="app">
+  <aside class="rail">
+    <div class="brand">
+      <div class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#E6C77A" stroke-width="1.5" stroke-linecap="round"><path d="M12 3v17M7 20h10M4 7h16M6 7l-3 6a3 3 0 0 0 6 0L6 7zm12 0l-3 6a3 3 0 0 0 6 0l-3-6z"/></svg></div>
+      <div><b></b><small></small></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="rail-foot"><span id="railSync"></span></div>
+  </aside>
+  <div class="main">
+    <div class="top">
+      <div class="search">
+        <input id="gq" type="search" placeholder="ابحث برقم القضية، اسم الموكل أو الخصم…" autocomplete="off" aria-label="بحث شامل">
+        <div class="results" id="gres" hidden></div>
+      </div>
+      <div class="who"></div>
+    </div>
+    <main class="page" id="page"></main>
+  </div>
+</div>
+<div id="modal"></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="ui-arabic.js"></script>
+<script src="phone.js"></script>
+<script src="voice.js"></script>
+<script src="data.js"></script>
+<script src="currency.js"></script>
+<script src="app.js"></script>
+<script src="ready-templates-palestine.js"></script>
+<script src="legal-rules.js"></script>
+<script src="legal-forms.js"></script>
+<script src="drafting.js"></script>
+<script src="dash.js"></script>
+<script src="briefcase.js"></script>
+<script src="settlements.js"></script>
+<script src="workflow.js"></script>
+<script src="casework.js"></script>
+<script src="admin.js?v=hybrid-save-fix-20261217"></script>
+<script src="ontology.js?v=unified-nav-20261217-r1"></script>
+<script src="thesaurus-ui.js"></script>
+<script src="phase2.js"></script>
+<script src="stations.js"></script>
+<script src="case-guide.js"></script>
+<script src="hearing-report.js"></script>
+<script src="bar.js"></script>
+<!-- أُزيل زر «مختبر الحجة V4» التجريبي 2026-11-28 (نسخة احتياطية: index.html.pre-v4remove.bak) -->
+<script src="responsive.js"></script>
+<script src="print.js"></script>
+<script src="intake.js"></script>
+<script src="id-card.js"></script>
+<script src="rulings.js"></script>
+<script src="lawlib-data.js"></script>
+<script src="lawlib.js"></script>
+<script src="legislation.js"></script>
+<script src="law-link.js"></script>
+<script src="misbar.js"></script>
+<script src="legal-shelf.js"></script>
+<script src="aidraft.js"></script>
+<script src="calc-engine.js"></script>
+<script src="formula-engine.js"></script>
+<script src="calc.js"></script>
+<script src="universal-calc.js"></script>
+<script src="inheritance-engine.js"></script>
+<script src="inheritance-calc.js"></script>
+<script src="announce.js"></script>
+<script src="sync.js?v=startup-cleanup-056"></script>
+<script src="mizan-ui.js"></script>
+<script src="case360.js"></script>
+<script src="hearing-prep.js"></script>
+<script src="draft-versions.js"></script>
+<script src="reference-check.js"></script>
+<script src="legal-qa.js"></script>
+<script src="reference-ui.js"></script>
+<script src="reader.js"></script>
+<script src="case-hub.js?v=3"></script>
+<script src="lawyer-contact.js"></script>
+<script src="case-wizard.js"></script>
+<script src="consistency.js"></script>
+<script src="local-intel.js"></script>
+<script src="searchsel.js"></script>
+<script src="wa-skin.js"></script>
+<script src="wa-chat.js"></script>
+<script src="fulltext.js"></script>
+<script src="ai-mark.js"></script>
+<script src="qrcode.js"></script>
+<script src="app-invite.js"></script>
+<script src="avatar.js"></script>
+<script src="guide.js"></script>
+<script src="edition.js"></script>
+<script src="case-steps.js"></script>
+<script src="expenses.js"></script>
+<script src="case-misbar.js?v=lab-standalone-20261218201643"></script>
+<script src="misbar-mizan.js"></script>
+<script src="strategy-calc.js"></script>
+<script src="engine-panel.js"></script>
+<script src="engine-inputs.js"></script>
+<script src="legal-review-050.js?v=050"></script>
+<script src="legal-templates.js"></script>
+<script src="makanz.js?v=remove-region-confirm-20261219"></script>
+<script src="workspace.js?v=reading8083-4"></script>
+<script src="case-layout.js"></script>
+<script src="case-refs.js"></script>
+<script src="client-workspace.js?v=reading8083-4"></script>
+<script src="genie.js"></script>
+<script src="office-tools.js"></script>
+<script src="glass-scroll.js"></script>
+<script src="client-delete.js"></script>
+<script src="legal-calendar.js"></script>
+<script src="hearing-roll.js"></script>
+<script src="matrix-rain.js"></script>
+<script src="draft-center.js"></script>
+<script src="contract-audit.js"></script>
+<script src="case-edit.js"></script>
+<script src="case-bar.js"></script>
+<script src="case-ease.js"></script>
+<script src="case-next.js"></script>
+<script src="case-cmd.js"></script>
+<script src="mq-bg.js"></script>
+<script src="form-layout.js"></script>
+<script src="intake-ui.js"></script>
+<script src="binder.js"></script>
+<script src="case-dash.js"></script>
+<script src="rail-style.js"></script>
+<script src="case-tools.js"></script>
+<script src="merged-review.js"></script>
+<script src="mq-theme.js"></script>
+<script src="smart-search.js"></script>
+<script src="fee-calc.js"></script>
+<script src="diag.js"></script>
+  <script src="hydra-ontology-ui.js?v=qanoon-focus-8183-20261219-r1"></script>
+<script src="/litigation-balance-v3/host-nav.js"></script>
+<style id="hujjah-fullwidth-8183">
+html body[data-view="makanz"] #app.app{grid-template-columns:minmax(0,1fr)!important}
+html body[data-view="makanz"] #app.app > aside.rail{display:none!important}
+html body[data-view="makanz"] #app.app > .main{grid-column:1/-1!important;min-width:0!important;width:auto!important;margin-inline:0!important;padding-inline:0!important}
+html body[data-view="makanz"] #app.app > .main > #page{max-width:none!important;width:100%!important;box-sizing:border-box!important}
+</style>
+<script>(function(){function sync(){var top=document.querySelector('#app > .main > .top');if(!top)return;var b=document.getElementById('hujjah-exit-8183');if(!b){b=document.createElement('button');b.id='hujjah-exit-8183';b.type='button';b.className='btn sm';b.dataset.act='nav';b.dataset.v='dash';b.textContent='\u0627\u0644\u0631\u062c\u0648\u0639 \u0644\u0644\u0631\u0626\u064a\u0633\u064a\u0629';top.prepend(b)}b.hidden=!['makanz','hydra_ontology'].includes(document.body.dataset.view)}document.addEventListener('DOMContentLoaded',function(){sync();new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['data-view']})})})();</script>
+<style id="legislation-fullwidth-8183">
+/* Full-width legislative ontology workspace, consistent with Hujjah Lab */
+html body[data-view="hydra_ontology"] #app.app{grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:100%!important}
+html body[data-view="hydra_ontology"] #app.app > aside.rail{display:none!important}
+html body[data-view="hydra_ontology"] #app.app > .main{grid-column:1/-1!important;width:100%!important;min-width:0!important;max-width:none!important;padding:0!important;margin:0!important;box-sizing:border-box!important}
+html body[data-view="hydra_ontology"] #app.app > .main::before,html body[data-view="hydra_ontology"] #app.app > .main::after{display:none!important}
+html body[data-view="hydra_ontology"] #app.app > .main > .top{padding:8px 16px!important;min-height:48px!important;box-sizing:border-box}
+html body[data-view="hydra_ontology"] #app.app > .main > #page.page{padding:10px clamp(8px,1.2vw,22px) 22px!important;margin:0!important;max-width:none!important;width:100%!important;min-width:0!important;box-sizing:border-box!important}
+html body[data-view="hydra_ontology"] #page > div[role="group"]{max-width:100%!important;box-sizing:border-box}
+html body[data-view="hydra_ontology"] #page > iframe{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;height:calc(100dvh - 148px)!important;min-height:440px!important;box-sizing:border-box!important}
+html body[data-view="hydra_ontology"] #page .hy-grid{min-width:0;width:100%;max-width:none}
+@media(max-width:700px){html body[data-view="hydra_ontology"] #page > iframe{height:calc(100dvh - 178px)!important;min-height:360px!important}html body[data-view="hydra_ontology"] #app.app > .main > #page.page{padding-inline:6px!important}}
+</style>
+<style id="hujjah-report-width-8183">
+html body[data-view="makanz"] #page .mk-wrap.mk-ref{max-width:none!important;width:100%!important;box-sizing:border-box!important;margin-inline:0!important}
+@media(min-width:1181px){html body[data-view="makanz"] #page .mk-wrap.mk-ref:has(.mk-dock){padding-left:0!important;width:calc(100% - 300px)!important;margin-left:300px!important;margin-right:0!important}html body[data-view="makanz"] #page .mk-wrap.mk-ref:has(.mk-dock) .mk-dock{box-sizing:border-box!important;width:266px!important;left:16px!important}}
+</style>
+</body>
+</html>

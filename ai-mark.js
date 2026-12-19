@@ -1,0 +1,50 @@
+/* ── تمييز كل ما يعمل بعقل المسبار الواعي: لون مذهّب يبرق (من هوية التصميم)، ولمعة ونبض حيّ خفيف ──
+   يُطبَّق تلقائياً على أي زر أو رابط يُشغّل عقل المسبار الواعي، في كل الشاشات والنوافذ، دون تعديل كل وحدة على حدة.
+   يحترم «تقليل الحركة» في النظام، ولا ينبض الزر المعطّل. */
+(function(){
+'use strict';
+/* أوامر تُشغّل عقل المسبار الواعي مباشرة */
+const ACTS=new Set(['aiOpen','aiOpenWith','asOpen','asRun','asAgain','asToDraft','hpOpen','hpAssist','qaAI','qaRun','rdAi','rdAiOpen','rAiExtract','srcAi','hubDraft','hubPrep','hubAssist','gdStartAnswer','clDraft','dashAi','aiAnswer']);
+/* أو نص الزر يدل على ذلك */
+const RX=/عقل المسبار الواعي|بالذكاء|الذكي|صياغة بالصوت|صياغة لائحة|الصياغة بالصوت|مساعد القضية|مساعد المحامي|مساعد الصياغة|مساعد التحضير|تحضير جلسة|تدقيق قانوني|التحليل الذكي|\bAI\b/;
+const NOT=/^(إلغاء|إغلاق|حذف|المساعدة)$/;
+
+function isAi(el){const a=el.getAttribute('data-act');if(a&&ACTS.has(a))return true;
+ if(el.closest('.ai-skip,.ft-bar,#gdPanel,.gd,.wa-app,nav,#nav'))return false;
+ const t=(el.textContent||'').replace(/\s+/g,' ').trim();return t.length>0&&t.length<=60&&!NOT.test(t)&&RX.test(t)}
+function mark(root){(root||document).querySelectorAll('button,a.btn,[data-act]:not(input):not(select):not(textarea):not(label):not(form)').forEach(el=>{
+ if(el.dataset.aiChecked)return;el.dataset.aiChecked='1';if(!isAi(el))return;
+ const link=el.classList.contains('link')||el.tagName==='A'&&!el.classList.contains('btn');
+ el.classList.add(link?'ai-link':'ai-btn');if(!el.title)el.title='يعمل بعقل المسبار الواعي — راجع الناتج قبل اعتماده'})}
+let raf=0;const later=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;mark()})};
+new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true,characterData:false});
+later();
+window.MQ_aiMark=mark;
+
+const css=document.createElement('style');css.textContent=`
+:root{--ai-a:#9a7424;--ai-b:#e2bf5b;--ai-c:#b08328;--ai-hi:#fff3c4;--ai-ink:#1a2235;--ai-glow:201 160 62}
+.ai-btn{position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(115deg,var(--ai-a) 0%,var(--ai-b) 30%,var(--ai-hi) 50%,var(--ai-b) 70%,var(--ai-c) 100%)!important;background-size:220% 220%!important;
+ color:var(--ai-ink)!important;border:1px solid #c9a24a!important;font-weight:700!important;text-shadow:0 1px 0 rgba(255,255,255,.35);
+ box-shadow:0 2px 10px rgb(var(--ai-glow) / .35),inset 0 1px 0 rgba(255,255,255,.25)!important;
+ animation:ai-pulse 2.8s ease-in-out infinite,ai-flow 6s ease-in-out infinite;display:inline-flex;align-items:center;gap:6px}
+.ai-btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(120%);animation:ai-shine 3.6s ease-in-out infinite;mix-blend-mode:soft-light}
+.ai-btn:hover{filter:brightness(1.08) saturate(1.1);transform:translateY(-1px);box-shadow:0 6px 18px rgb(var(--ai-glow) / .45),inset 0 1px 0 rgba(255,255,255,.3)!important}
+.ai-btn:active{transform:translateY(0)}
+.ai-btn:focus-visible{outline:3px solid #f5d77a!important;outline-offset:2px}
+.ai-btn[disabled],.ai-btn.disabled{animation:none;filter:grayscale(.5) opacity(.7)}.ai-btn[disabled]::after{display:none}
+.ai-btn .ai-spark{width:15px;height:15px;flex:none;fill:var(--ai-ink);animation:ai-twinkle 2.8s ease-in-out infinite;filter:drop-shadow(0 0 3px rgba(255,243,196,.95))}
+.ai-btn svg:not(.ai-spark){stroke:currentColor}
+.ai-link{background:linear-gradient(90deg,var(--ai-a),#c99a2e 50%,var(--ai-c));-webkit-background-clip:text;background-clip:text;color:transparent!important;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.ai-link .ai-spark{width:13px;height:13px;flex:none;fill:var(--ai-a);animation:ai-twinkle 2.8s ease-in-out infinite}
+html.night{--ai-glow:226 191 91;--ai-a:#a67c22;--ai-c:#c0912e}
+@keyframes ai-pulse{0%,100%{box-shadow:0 2px 10px rgb(var(--ai-glow) / .30),0 0 0 0 rgb(var(--ai-glow) / .45),inset 0 1px 0 rgba(255,255,255,.25)}
+ 50%{box-shadow:0 2px 14px rgb(var(--ai-glow) / .45),0 0 0 6px rgb(var(--ai-glow) / 0),inset 0 1px 0 rgba(255,255,255,.25)}}
+@keyframes ai-flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes ai-shine{0%,60%{transform:translateX(120%)}85%,100%{transform:translateX(-120%)}}
+@keyframes ai-twinkle{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(1.18) rotate(12deg);opacity:.85}}
+.ai-btn:nth-child(3n+2){animation-delay:-.9s,-2s}.ai-btn:nth-child(3n+2)::after{animation-delay:-1.5s}.ai-btn:nth-child(3n){animation-delay:-1.8s,-4s}.ai-btn:nth-child(3n)::after{animation-delay:-3s}
+@media (prefers-reduced-motion:reduce){.ai-btn,.ai-btn::after,.ai-btn .ai-spark,.ai-link .ai-spark{animation:none!important}.ai-btn::after{display:none}}
+@media print{.ai-btn{background:none!important;color:inherit!important;box-shadow:none!important}.ai-spark{display:none}}`;
+document.head.appendChild(css);
+})();

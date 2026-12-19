@@ -1,0 +1,74 @@
+{
+  "state": "COMPLETE_RESEARCH_ONLY",
+  "counts": {
+    "definition": {
+      "BOUNDARY_DIFFERENCE": 7278,
+      "V4_MISSING_OR_REVIEW": 337,
+      "QUOTE_NOT_IN_V4": 287,
+      "LITERAL_CANDIDATE": 574,
+      "OUTSIDE_V4_BOUNDARY": 19
+    },
+    "indicator": {
+      "LITERAL_CANDIDATE": 12768,
+      "V4_MISSING_OR_REVIEW": 6508,
+      "QUOTE_NOT_IN_V4": 1312,
+      "BOUNDARY_DIFFERENCE": 31135,
+      "V4_OCCURRENCE_AMBIGUOUS": 148,
+      "OUTSIDE_V4_BOUNDARY": 4
+    },
+    "concept_mention": {
+      "V4_MISSING_OR_REVIEW": 1139,
+      "BOUNDARY_DIFFERENCE": 15433,
+      "LITERAL_CANDIDATE": 5869,
+      "QUOTE_NOT_IN_V4": 28,
+      "OUTSIDE_V4_BOUNDARY": 28,
+      "V4_OCCURRENCE_AMBIGUOUS": 8
+    },
+    "xref": {
+      "TARGET_UNRESOLVED_OR_REVIEW": 652,
+      "V4_MISSING_OR_REVIEW": 1736,
+      "QUOTE_NOT_IN_V4": 313,
+      "BOUNDARY_DIFFERENCE": 6194,
+      "LITERAL_CANDIDATE": 1849,
+      "OUTSIDE_V4_BOUNDARY": 5,
+      "V4_OCCURRENCE_AMBIGUOUS": 22
+    },
+    "ruling_cite": {
+      "JUDICIAL_SOURCE_ANCHORED": 12922,
+      "LOCATION_OR_SENTENCE_MISSING": 8050,
+      "TARGET_MISSING_OR_REVIEW": 166
+    },
+    "principle": {
+      "PRINCIPLE_SOURCE_ANCHORED": 567
+    },
+    "alias": {
+      "ALIAS_SOURCE_REVIEW_REQUIRED": 434
+    }
+  },
+  "candidate_counts": {
+    "definition": 574,
+    "indicator": 12768,
+    "concept_mention": 5869,
+    "xref": 1849,
+    "ruling_cite": 12922,
+    "principle": 567,
+    "alias": 0
+  },
+  "candidates": 34549,
+  "total_items": 115785,
+  "verified_concepts": 574,
+  "verified_source_documents": 16004,
+  "verified_evidence": 170135,
+  "alignment": {
+    "body_verified": 16004,
+    "evidence_verified": 170135,
+    "V4_INSIDE_FACTORY": 20961,
+    "BOUNDARY_OR_TEXT_DIFF": 26916,
+    "ABSENT_KEY": 4308
+  },
+  "integrity": "ok",
+  "protected_unchanged": true,
+  "db_sha256": "a29845d235bab7f28c037e120cbfe792855e54ca655e7288bfdb52012a69c5ba",
+  "legal_approval": false,
+  "limitations": "Candidate eligibility is literal anchoring only; no independent semantic/legal review. Judicial segment/treatment labels unverified. Alias source not verified. No application wiring."
+}

@@ -1,0 +1,150 @@
+{
+  "name": "mithaq-integrated-offline",
+  "version": "1.1.35",
+  "private": true,
+  "description": "المِسْبار - نظام إدارة مكتب المحاماة وعقل القانون",
+  "main": "electron/boot.js",
+  "scripts": {
+    "start": "node server.js",
+    "app": "electron .",
+    "icon": "node electron/make-icon.js",
+    "dist": "electron-builder --win nsis portable",
+    "dist:private": "node tools/build-private.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "playwright-core": "^1.48.2",
+    "web-push": "^3.6.7"
+  },
+  "productName": "Mithaq Integrated Offline",
+  "author": "Misbar Law Systems",
+  "build": {
+    "appId": "ps.mithaq.integrated.offline",
+    "productName": "Mithaq Integrated Offline",
+    "asar": false,
+    "electronVersion": "44.7.0",
+    "npmRebuild": false,
+    "directories": {
+      "output": "../dist"
+    },
+    "files": [
+      "electron/**",
+      "*.js",
+      "*.css",
+      "*.html",
+      "*.json",
+      "*.jpg",
+      "*.webp",
+      "*.mp3",
+      "*.png",
+      "*.pub",
+      "lib/**",
+      "engine-py/**",
+      "config/**",
+      "prompts/**",
+      "mizan/**",
+      "bar/**",
+      "fonts/**",
+      "vendor/**",
+      "portal/**",
+      "lawyer/**",
+      "legis/**",
+      "data/**",
+      "!data/private-settings/**",
+      "analysis-runtime/**",
+      "local-models/**",
+      "bin/node.exe",
+      "hydra-expansion-isolated-20261216/mizan-live-canvas-v3/**",
+      "hydra-expansion-isolated-20261216/batch08-stage-all-r3/**",
+      "!**/*.bak*",
+      "!**/*.before*",
+      "!**/*.log",
+      "!**/*.key",
+      "!**/*.pem",
+      "!**/*.pfx",
+      "!**/.env*",
+      "!**/*-wal",
+      "!**/*-shm",
+      "!**/test*/**",
+      "!**/ui-test-profile*/**",
+      "!**/pre-integration/**",
+      "!**/__pycache__/**",
+      "!**/cases.db",
+      "!**/mithaq.db",
+      "!**/consultations-v1.db",
+      "!**/fact-templates-v1.db",
+      "!**/live-keyed-overlay.db",
+      "!**/feedback.db",
+      "!**/secret.key",
+      "!**/vapid.json",
+      "!**/Cookies",
+      "!**/Login Data",
+      "!**/Local State"
+    ],
+    "extraResources": [
+      {
+        "from": "engine",
+        "to": "engine",
+        "filter": [
+          "**/*",
+          "!**/*.bak*",
+          "!**/*.before*",
+          "!**/*.log",
+          "!**/*.key",
+          "!**/*.pem",
+          "!**/*.pfx",
+          "!**/.env*",
+          "!**/*-wal",
+          "!**/*-shm",
+          "!**/test*/**",
+          "!**/ui-test-profile*/**",
+          "!**/pre-integration/**",
+          "!**/__pycache__/**",
+          "!**/cases.db",
+          "!**/mithaq.db",
+          "!**/consultations-v1.db",
+          "!**/fact-templates-v1.db",
+          "!**/live-keyed-overlay.db",
+          "!**/feedback.db",
+          "!**/secret.key",
+          "!**/vapid.json",
+          "!**/Cookies",
+          "!**/Login Data",
+          "!**/Local State"
+        ]
+      },
+      {
+        "from": "data/bar/lawyers.json",
+        "to": "bar/lawyers.json"
+      },
+      {
+        "from": "data/amendment_links.json",
+        "to": "lawindex/amendment_links.json"
+      },
+      {
+        "from": "data/jo_ruling_class.json",
+        "to": "lawindex/jo_ruling_class.json"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "electron/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mithaq Integrated Offline",
+      "artifactName": "Mithaq-Integrated-Offline-Setup-${version}.${ext}",
+      "runAfterFinish": false
+    }
+  },
+  "devDependencies": {
+    "electron": "^44.7.0",
+    "electron-builder": "^26.15.3"
+  }
+}
